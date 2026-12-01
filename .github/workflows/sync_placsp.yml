@@ -1,19 +1,20 @@
 name: Sincronizacion Automatica PLACSP Espana
 
-on:
-  schedule:
-    - cron: '*/30 * * * *'
-  workflow_dispatch:
+   on:
+     schedule:
+       - cron: '*/30 * * * *'
+     workflow_dispatch:
 
-jobs:
-  harvest:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Recolectar licitaciones de contrataciondelestado.es
-        env:
-          SUPABASE_URL: "https://AQUI-TU-URL-DE-SUPABASE.supabase.co"
-          SUPABASE_SERVICE_KEY: "AQUI-TU-CLAVE-SERVICE-ROLE"
+   jobs:
+     harvest:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v4
+         - uses: actions/setup-python@v5
+           with:
+             python-version: '3.11'
+         - name: Recolectar licitaciones de contrataciondelestado.es
+           env:
+             SUPABASE_URL: "PEGA_AQUI_TU_URL_DE_SUPABASE"
+             SUPABASE_SERVICE_KEY: "PEGA_AQUI_TU_CLAVE_SERVICE_ROLE"
+           run: python recolector_espana_placsp.py
