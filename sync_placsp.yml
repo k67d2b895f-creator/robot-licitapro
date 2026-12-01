@@ -13,15 +13,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
       - name: Recolectar licitaciones de contrataciondelestado.es
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python recolector_espana_placsp.py
+
       - name: Guardar catalogo actualizado en GitHub
         run: |
           git config user.name "LicitaPro Bot"
           git config user.email "bot@licitapro.es"
           git add licitaciones_espana.json.gz
-          git commit -m "Actualizar catalogo PLACSP Espana" || exit 0
+          git diff --cached --quiet && echo "No hay cambios" && exit 0
+          git commit -m "Actualizar catalogo PLACSP Espana"
           git push
