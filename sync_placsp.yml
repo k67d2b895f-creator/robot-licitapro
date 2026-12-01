@@ -2,7 +2,7 @@ name: Sincronizacion Automatica PLACSP España
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - '* * * * *'
   workflow_dispatch:
 
 permissions:
