@@ -6,7 +6,9 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
 jobs:
   harvest:
@@ -21,10 +23,16 @@ jobs:
       - name: Recolectar licitaciones de contrataciondelestado.es
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: python recolector_espana_placsp.py
-
-      - name: Guardar catalogo actualizado en GitHub
+          SUPABASE_SERVICE_KEY
+          test -f licitaciones_espana.json.gz
+          git add licitaciones_espana.json.gz
+          if git diff --cached --quiet; then
+            echo "No hay cambios"
+            exit 0
+          fi
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git commit -m "Actualizar catalogo PLACSP Espana"
+          git push origin "${GITHUB_REF_NAME}"
         run: |
           git config user.name "LicitaPro Bot"
           git config user.email "bot@licitapro.es"
