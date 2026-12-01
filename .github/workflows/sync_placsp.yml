@@ -6,7 +6,9 @@ on:
   workflow_dispatch:
 
 permissions:
+  permissions:
   contents: write
+  actions: read
 
 jobs:
   harvest:
